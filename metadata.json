@@ -1,0 +1,6 @@
+{
+  "name": "Royal Ludo",
+  "description": "Classic polished wooden tabletop Ludo board game for Android and desktop with Pass & Play, smart AI bots, and offline play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

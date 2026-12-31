@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-table-deep: #180E09;
+  --color-table-base: #24160F;
+  --color-panel-walnut: #2C1B12;
+  --color-frame-mahogany: #4B2B1A;
+  --color-frame-dark: #331B0E;
+  --color-board-ivory: #F5EDE0;
+  --color-board-cream: #EDE1CC;
+  --color-brass: #C39E63;
+  --color-brass-dim: #8A6D3F;
+
+  --color-ludo-red: #B9382C;
+  --color-ludo-red-dark: #88251C;
+  --color-ludo-red-soft: #E8C7C2;
+  --color-ludo-green: #2D7A4E;
+  --color-ludo-green-dark: #1E5736;
+  --color-ludo-green-soft: #C6DDD0;
+  --color-ludo-blue: #2B5B9E;
+  --color-ludo-blue-dark: #1C3E6E;
+  --color-ludo-blue-soft: #C5D3E6;
+  --color-ludo-yellow: #C8921F;
+  --color-ludo-yellow-dark: #936811;
+  --color-ludo-yellow-soft: #EEDEB8;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle wooden grain & bevel sheen helpers */
+.wood-frame-surface {
+  background:
+    linear-gradient(155deg, rgba(195, 158, 99, 0.14) 0%, rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0.25) 100%),
+    linear-gradient(180deg, #59331E 0%, #442515 55%, #341B0E 100%);
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.6),
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 232, 198, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.walnut-card-surface {
+  background: linear-gradient(180deg, rgba(52, 32, 22, 0.94) 0%, rgba(36, 22, 15, 0.96) 100%);
+  border: 1px solid rgba(195, 158, 99, 0.22);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.board-ivory-surface {
+  background: linear-gradient(135deg, #F8F1E5 0%, #F2E7D3 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(52, 27, 14, 0.35),
+    inset 0 0 0 1px rgba(195, 158, 99, 0.45);
+}
+
+/* Ivory die styling & roll tumble keyframes */
+.ivory-die {
+  background: radial-gradient(circle at 30% 25%, #FFFDF8 0%, #F4ECDC 65%, #DFD1B8 100%);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    0 2px 0 #C5B293,
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(90, 62, 38, 0.22);
+}
+
+@keyframes die-tumble {
+  0% { transform: scale(1) rotate(0deg) translateY(0); }
+  20% { transform: scale(1.08) rotate(-22deg) translateY(-6px); }
+  45% { transform: scale(0.97) rotate(18deg) translateY(-2px); }
+  70% { transform: scale(1.05) rotate(-10deg) translateY(-4px); }
+  90% { transform: scale(0.99) rotate(4deg) translateY(0); }
+  100% { transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+.animate-die-tumble {
+  animation: die-tumble 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes token-ready-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.13); opacity: 0.45; }
+}
+
+.animate-token-ready {
+  animation: token-ready-pulse 1.15s ease-in-out infinite;
+}
+
+@keyframes token-hop {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-22%) scale(1.08); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.animate-token-hop {
+  animation: token-hop 130ms ease-out;
+}
+
+@keyframes fade-up-sheet {
+  0% { transform: translateY(18px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-sheet-enter {
+  animation: fade-up-sheet 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-die-tumble,
+  .animate-token-ready,
+  .animate-token-hop,
+  .animate-sheet-enter {
+    animation: none !important;
+  }
+}
+
+/* Safe area padding helpers for Android/iOS standalone PWAs */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
